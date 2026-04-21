@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fairway Give SaaS
 
-## Getting Started
+Production-ready SaaS platform built with Next.js App Router + Supabase.
 
-First, run the development server:
+## Stack
 
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS
+- Supabase (Auth + PostgreSQL)
+- Vercel (frontend deployment)
+
+## Features
+
+- Email/password authentication
+- Subscription system (monthly/yearly, fake payment activation)
+- Score management (Stableford values 1-45, max 5 rolling, unique date)
+- Monthly draw engine (admin-triggered, 5 random numbers, winner tiers)
+- Charity selection with minimum 10% contribution
+- User dashboard and admin panel
+
+## Setup
+
+1. Install dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Configure environment variables
+```bash
+cp .env.example .env.local
+```
+Fill in:
+- NEXT_PUBLIC_SUPABASE_URL
+- NEXT_PUBLIC_SUPABASE_ANON_KEY
+- SUPABASE_SERVICE_ROLE_KEY
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run SQL schema in Supabase SQL Editor
+- Execute [supabase/schema.sql](supabase/schema.sql)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Start dev server
+```bash
+npm run dev
+```
 
-## Learn More
+Open http://localhost:3000.
 
-To learn more about Next.js, take a look at the following resources:
+## Default Route Map
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- / (landing)
+- /signup
+- /login
+- /subscribe
+- /dashboard
+- /admin
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API Contracts
 
-## Deploy on Vercel
+See [docs/api-contracts.md](docs/api-contracts.md).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Production Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Deploy frontend to Vercel
+- Add the same environment variables in Vercel Project Settings
+- Ensure Supabase URL/keys point to production project
